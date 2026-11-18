@@ -1,0 +1,22 @@
+[
+  {"chapter": "intro", "turn": 0, "scene_id": "s01-title", "kind": "title",
+   "visual": "Real world. Title card centre: 'An example video', a subtitle below.",
+   "animation": [
+     {"at": "how an explainer video", "do": "title writes"},
+     {"at": "two short scenes", "do": "subtitle writes"}],
+   "bullets": [],
+   "on_screen_text": ["An example video", "two scenes, timed by timing.json"],
+   "source": "own example"},
+  {"chapter": "idea", "turn": 0, "scene_id": "s02-idea", "kind": "concept",
+   "visual": "Real world. Three boxes left to right: script -> timing -> scene, joined by arrows. Bullet column right.",
+   "animation": [
+     {"at": "The script says", "do": "box 'script' draws"},
+     {"at": "the timing file says when", "do": "box 'timing' draws, arrow from 'script'"},
+     {"at": "and the scene draws", "do": "box 'scene' draws, arrow from 'timing'"}],
+   "bullets": [
+     {"at": "The script says", "text": "what is said"},
+     {"at": "the timing file says when", "text": "when it is said"},
+     {"at": "and the scene draws", "text": "what is seen"}],
+   "on_screen_text": ["script", "timing", "scene", "what is said", "when it is said", "what is seen"],
+   "source": "own example"}
+]

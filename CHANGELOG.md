@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-18 — explainers 0.1.0
+
+- explainers: new plugin. `explainers-setup` (requirements check, Remotion workspace, Python venv with local Whisper, ElevenLabs key stored outside the chat), `podcast` (two-voice episode close to the paper's wording, quotes checked against the PDF, chapters, takeaways related to your own project), `explainer-video` (animated explainer in a 3Blue1Brown-like style built with Remotion, for a paper or a lecture topic from several slide PDFs, with adversarial fact check, local sound and picture gates and an upload package).
+- explainers: every paid ElevenLabs run shows the character count and remaining quota first and runs only after explicit confirmation of that number.
+- Marketplace 0.2.0 lists the third plugin.
+
 ## 2026-10-14 — starter 0.3.0
 
 - starter: `playwright-cli`, the official skill shipped in the `@playwright/cli` package (Microsoft, Apache-2.0), vendored with its references and a sync script; `setup-claude` lists the CLI for the web presets.

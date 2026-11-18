@@ -1,0 +1,32 @@
+{
+  "_doc": [
+    "Voices and settings of the voice-over (voice.py). model and voice_settings are part of the cache key of",
+    "every turn: changing them re-generates (and re-bills) the whole episode. tempo and pause_s only act when the",
+    "turns are joined and cost nothing. A pair is A (presents) and B (examines). video.voice is the default",
+    "narrator of an explainer video (--voice overrides it; any single voice of the pairs can be chosen by name).",
+    "Alice and Eric are ElevenLabs default voices that every account can use. The other voices are public",
+    "ElevenLabs Voice Library voices: add them to your account (Voice Library -> Add to My Voices) before using",
+    "them, otherwise voice.py stops before any paid request. To use your own voices, copy this file to",
+    "explainers/voices.json in your workspace and change the voice_id values; that copy replaces this one."
+  ],
+  "model": "eleven_v4",
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
+  "pause_s": {"turn": 0.4, "chapter": 1.4},
+  "episode": {"pair": "alice-eric", "tempo": 1.1},
+  "video": {"voice": "Alice"},
+  "probe": {"chapter": "concepts", "turns": [5, 8], "tempos": [1.0, 1.1]},
+  "pairs": {
+    "alice-eric": {
+      "A": {"name": "Alice", "voice_id": "Xb7hH8MSUJpSbSDYk0k2", "about": "British, female, \"Clear, Engaging Educator\", ElevenLabs default voice"},
+      "B": {"name": "Eric", "voice_id": "cjVigY5qzO86Huf0OWal", "about": "American, male, \"Smooth, Trustworthy\", ElevenLabs default voice"}
+    },
+    "chris-juniper": {
+      "A": {"name": "Chris", "voice_id": "YOSb020kfztPBgafXMJb", "about": "British, male, calm, informative (Voice Library, add to My Voices first)"},
+      "B": {"name": "Juniper", "voice_id": "aMSt68OGf4xUZAnLpTU8", "about": "American, female, conversational (Voice Library, add to My Voices first)"}
+    },
+    "max-eryn": {
+      "A": {"name": "Max", "voice_id": "Gfpl8Yo74Is0W6cPUWWT", "about": "American, male, \"Elearning and Documentary\" (Voice Library, add to My Voices first)"},
+      "B": {"name": "Eryn", "voice_id": "RaFzMbMIfqBcIurH6XF9", "about": "American, female, \"Informative, Neutral and Measured\" (Voice Library, add to My Voices first)"}
+    }
+  }
+}

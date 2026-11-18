@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "lucas-claude-plugins",
-  "description": "Claude Code plugins for building apps: machine setup, reviews and skill writing (starter), app UI and UX standards (dev).",
-  "version": "0.1.0",
+  "description": "Claude Code plugins for building apps and study media: machine setup, reviews and skill writing (starter), app UI and UX standards (dev), podcasts and explainer videos from papers and lectures (explainers).",
+  "version": "0.2.0",
   "owner": {
     "name": "Lucas Nasch"
   },
@@ -48,9 +48,30 @@
         "charts",
         "dataviz"
       ]
+    },
+    {
+      "name": "explainers",
+      "source": "./plugins/explainers",
+      "description": "Turn academic papers and lecture slides into study media: a two-voice podcast episode that stays close to the paper's wording (every quote checked against the PDF), and an animated explainer video in a 3Blue1Brown-like style built with Remotion, both voiced with ElevenLabs behind a dry-run and explicit-confirmation cost guard, with local Whisper sound and picture gates and an upload package for the Podcasts tab of LucasN-git/larvis-oss.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Lucas Nasch"
+      },
+      "category": "productivity",
+      "tags": [
+        "podcast",
+        "explainer-video",
+        "remotion",
+        "elevenlabs",
+        "text-to-speech",
+        "papers",
+        "lectures",
+        "study",
+        "whisper"
+      ]
     }
   ],
   "metadata": {
-    "description": "Two plugins: starter carries a way of working (setup, review, writing skills); dev carries the UI and UX standards for the apps built with it."
+    "description": "Three plugins: starter carries a way of working (setup, review, writing skills); dev carries the UI and UX standards for the apps built with it; explainers turns papers and lecture slides into podcasts and animated explainer videos."
   }
 }

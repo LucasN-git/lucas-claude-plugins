@@ -1,0 +1,10 @@
+{
+  "chapters": [
+    {"id": "intro", "title": "What this is", "turns": [
+      {"speaker": "A", "text": "This is a tiny example of how an explainer video is put together: two short scenes, about twenty seconds in all."}
+    ]},
+    {"id": "idea", "title": "How it fits together", "turns": [
+      {"speaker": "A", "text": "The script says what is spoken, the timing file says when each phrase is spoken, and the scene draws each picture exactly on its phrase."}
+    ]}
+  ]
+}

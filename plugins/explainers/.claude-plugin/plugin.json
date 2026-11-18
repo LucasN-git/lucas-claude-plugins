@@ -1,0 +1,21 @@
+{
+  "name": "explainers",
+  "version": "0.1.0",
+  "description": "Turn academic papers and lecture slides into study media: a two-voice podcast episode that stays close to the paper's wording (every quote checked against the PDF), and an animated explainer video in a 3Blue1Brown-like style built with Remotion, both voiced with ElevenLabs behind a dry-run and explicit-confirmation cost guard, with local Whisper sound and picture gates and an upload package for the Podcasts tab of larvis-oss.",
+  "author": {
+    "name": "Lucas Nasch"
+  },
+  "license": "MIT",
+  "keywords": [
+    "podcast",
+    "explainer-video",
+    "remotion",
+    "elevenlabs",
+    "text-to-speech",
+    "papers",
+    "lectures",
+    "study",
+    "whisper",
+    "larvis-oss"
+  ]
+}

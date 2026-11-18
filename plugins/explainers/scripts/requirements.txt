@@ -1,0 +1,15 @@
+# Python packages of the explainers scripts. Only words.py, audiocheck.py and visualcheck.py need them;
+# every other script uses the Python standard library alone. Install into the explainers venv:
+#   python3 -m venv ~/.local/share/explainers/venv
+#   ~/.local/share/explainers/venv/bin/pip install -r requirements.txt
+# (or point EXPLAINERS_PYTHON at any Python that has them). The scripts re-execute themselves with it.
+faster-whisper==1.2.1
+numpy>=1.26,<3
+
+# System dependencies (not pip):
+#   poppler     pdftotext, pdfinfo, pdfunite   (source.py, podcast.py, check.py)
+#   ffmpeg      ffmpeg + ffprobe with libmp3lame and libx264   (voice.py, words.py, audiocheck.py,
+#               visualcheck.py, package.py, sheets.py)
+#   node >= 20  npm/npx for the Remotion project   (package.py, stills.mjs)
+#   claude      Claude Code CLI, logged in with a Claude subscription   (podcast.py)
+# OCR is not part of the pipeline: a scanned PDF without a text layer must be OCRed first (e.g. ocrmypdf).

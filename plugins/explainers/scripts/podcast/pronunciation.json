@@ -1,0 +1,26 @@
+{
+  "_doc": [
+    "Pronunciation list of the voice-over (voice.py). Before a turn is sent to ElevenLabs, every rule replaces a",
+    "word by its spoken form: case-sensitive, whole words only, longer words first. The spoken form is part of",
+    "the cache key: a changed rule re-generates exactly the turns that contain the word, and bills their characters.",
+    "spoken = null means: checked and deliberately not replaced (the model reads the word correctly, or a rewrite",
+    "would be riskier). heard = in which voice probe the word was heard; empty = not heard yet.",
+    "Why local and not an ElevenLabs pronunciation dictionary: alias rules of a dictionary do the same as this",
+    "replacement, but live as versioned state in the account, which the cache key would not see. Locally the rule",
+    "is in a file, the same for every model and part of the key.",
+    "Add your own rules (author names, acronyms of your field) in explainers/pronunciation.json in your workspace",
+    "(same format); its rules are added to these and win for the same text."
+  ],
+  "rules": [
+    {"text": "IT", "spoken": "I.T.", "why": "otherwise read as the pronoun \"it\"", "heard": ""},
+    {"text": "AI", "spoken": "A.I.", "why": "otherwise read as the sound \"ai\"", "heard": ""},
+    {"text": "LLM", "spoken": "L.L.M.", "why": "letters, not a word", "heard": ""},
+    {"text": "LLMs", "spoken": "L.L.M.s", "why": "plural", "heard": ""},
+    {"text": "HR", "spoken": "H.R.", "why": "letters", "heard": ""},
+    {"text": "HCI", "spoken": "H.C.I.", "why": "letters (human-computer interaction)", "heard": ""},
+    {"text": "UX", "spoken": "U.X.", "why": "letters", "heard": ""},
+    {"text": "CPU", "spoken": "C.P.U.", "why": "letters", "heard": ""},
+    {"text": "RAM", "spoken": null, "why": "spoken as a word (ram); the model reads it correctly", "heard": ""},
+    {"text": "SQL", "spoken": "sequel", "why": "common spoken form; use \"S.Q.L.\" if you prefer letters", "heard": ""}
+  ]
+}

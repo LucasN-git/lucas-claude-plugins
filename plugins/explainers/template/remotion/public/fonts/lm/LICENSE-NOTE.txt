@@ -1,0 +1,6 @@
+Latin Modern Roman (lmroman10-*, lmroman12-*) and Latin Modern Mono (lmmono10-regular, for code
+listings), copied unchanged from a TeX Live installation (texmf-dist/fonts/opentype/public/lm). The
+Latin Modern fonts are distributed under the GUST Font License (GFL), a LaTeX Project Public License
+variant that allows free use and redistribution of unmodified font files. Copyright 2003-2009
+B. Jackowski and J. M. Nowacki (GUST e-foundry). They are bundled here so that a render never depends
+on the network.

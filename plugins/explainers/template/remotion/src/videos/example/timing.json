@@ -1,0 +1,97 @@
+{
+ "paper": "example",
+ "key": "example",
+ "source": "estimate",
+ "cue_method": "char_share",
+ "params": {
+  "words_per_minute": 150,
+  "pause_turn": 0.4,
+  "pause_chapter": 1.4
+ },
+ "seconds": 19.8,
+ "chapters": [
+  {
+   "id": "intro",
+   "title": "What this is",
+   "start": 0.0,
+   "end": 8.4
+  },
+  {
+   "id": "idea",
+   "title": "How it fits together",
+   "start": 9.8,
+   "end": 19.8
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01-title",
+   "turns": [
+    0
+   ],
+   "start": 0.0,
+   "end": 8.4
+  },
+  {
+   "id": "s02-idea",
+   "turns": [
+    1
+   ],
+   "start": 9.8,
+   "end": 19.8
+  }
+ ],
+ "turns": [
+  {
+   "chapter": "intro",
+   "turn": 0,
+   "scene_id": "s01-title",
+   "scene_turn": 0,
+   "kind": "title",
+   "speaker": "A",
+   "start": 0.0,
+   "seconds": 8.4,
+   "words": 21,
+   "cues": [
+    {
+     "at": "how an explainer video",
+     "share": 0.2321,
+     "t": 1.95
+    },
+    {
+     "at": "two short scenes",
+     "share": 0.5893,
+     "t": 4.95
+    }
+   ]
+  },
+  {
+   "chapter": "idea",
+   "turn": 0,
+   "scene_id": "s02-idea",
+   "scene_turn": 0,
+   "kind": "concept",
+   "speaker": "A",
+   "start": 9.8,
+   "seconds": 10.0,
+   "words": 25,
+   "cues": [
+    {
+     "at": "The script says",
+     "share": 0.0,
+     "t": 9.8
+    },
+    {
+     "at": "the timing file says when",
+     "share": 0.2353,
+     "t": 12.153
+    },
+    {
+     "at": "and the scene draws",
+     "share": 0.5956,
+     "t": 15.756
+    }
+   ]
+  }
+ ]
+}
