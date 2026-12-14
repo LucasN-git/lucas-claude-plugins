@@ -40,7 +40,7 @@ Three more references, each read when its topic is in play:
 
 Violating the letter of this rule is violating its spirit.
 
-Nothing is reported as done, fixed, cleaned up or live until the running artefact has been looked at: the rendered page, the command's real output, the file listing after the cleanup. For a list of requests, each item is checked on its own, together with what the change did to its neighbours. When looking is not possible, the report says so; after two failed attempts at the same obstacle, report instead of trying a third time.
+Nothing is reported as done, fixed, cleaned up or live until the running artefact has been looked at: the rendered page, the command's real output, the file listing after the cleanup. For a list of requests, each item is checked on its own, together with what the change did to its neighbours. When looking is not possible, the report says so; after two failed attempts at the same obstacle, report instead of trying a third time. Before reporting a code change, run `dev:wrap-up`.
 
 Every completion report has this shape, and stays this short:
 

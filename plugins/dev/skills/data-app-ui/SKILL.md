@@ -5,9 +5,9 @@ description: Use when building or auditing the UI of an internal data app (recor
 
 # Data app UI
 
-The shell and behaviour of a data app: an internal tool where people read, filter and edit records under roles. Colours, type and brand are not in it. A consumer app takes `dev:desktop-shell` (and `dev:mobile-shell`) instead; the two shells decide the panel, the confirmation and the loading state differently on purpose, and one app follows one of them.
+The shell and behaviour of a data app: an internal tool where people read, filter and edit records under roles. Colours, type and brand are not in it. A consumer app takes `dev:desktop-shell` (and `dev:mobile-shell`) instead; the two shells decide the panel, the confirmation, the loading state, success feedback (a finished outcome is a toast here, never there) and saving (Save gated on dirty here, autosave there) differently on purpose, and one app follows one of them.
 
-Data, roles, numbers and the completion report belong to `dev:app-blueprint`; form ergonomics, undo and interface states in general to `dev:good-ux`; the generated look to `starter:remove-ai-tells`. Where this skill decides a state differently (progress instead of a skeleton; degraded and ready instead of partial and success), this skill wins for a data app.
+Data, roles, numbers and the completion report belong to `dev:app-blueprint`; form ergonomics, interface states in general, undo as a principle and the typed delete gate to `dev:good-ux`; what the first view shows, table columns, what a list row carries and controls to `dev:ux-craft`; the generated look to `starter:remove-ai-tells`. Where this skill decides differently (progress instead of a skeleton; degraded and ready instead of partial and success; what view state rides in the URL; where an undo or a confirmation appears), this skill wins for a data app.
 
 ## Three modes
 
@@ -32,7 +32,7 @@ References by topic, each read when its topic is in play:
 2. **The heading is the noun, the row beneath it is the view.** What writes or leads to a related place sits in the heading; what narrows or re-presents sits in the control row. A control row never writes, a heading never filters. (`toolbar.md`)
 3. **A record opens in the right panel:** docked, no scrim, resizable from a grip on its left edge, width remembered per panel key. The list stays visible and clickable; the panel lies over the page and never displaces it. (`panel.md`)
 4. **The list reads, the panel details, the page owns.** Every record also has a permanent URL. Panel and page render the same blocks through the same components, and the open record never enters the URL. (`panel.md`)
-5. **Creation and confirmation are one centred dialog shell** with one error line and one button order. An irreversible action is that dialog with `danger` and a real gate: the record's name typed back where the delete carries other rows. No native confirm, no second dialog implementation. (`writes.md`)
+5. **Creation and confirmation are one centred dialog shell** with one error line and one button order. An irreversible action is that dialog with `danger`; when it also asks for the record's name typed back is `dev:good-ux`'s. No native confirm, no second dialog implementation. (`writes.md`)
 6. **The trail is derived from the route pattern,** not the path string. The pillar opens it and is never a link, the current page closes it and is never a link, everything between is a link; an id segment renders the registered human name. "Start > Dashboard > Analytics" is this trail, not a tab set; tabs exist only on a record page, for its collections. (`shell.md`)
 7. **One way up:** the back arrow in the page heading, one level, resolved from the trail. No page ships its own "back to X"; a top-level page has no arrow. (`shell.md`)
 8. **Loading is a progress indicator in the surface's own area, never a skeleton.** A skeleton asserts a shape before the answer is known. (`data.md`)
@@ -49,7 +49,7 @@ References by topic, each read when its topic is in play:
 | Edit a record reached from a list | Right panel | One Edit per section turns that section editable, Save appears in place |
 | The record is the subject of the visit, is linked to, or has records nested under it | Own page | Permanent URL, the trail leads to it, the panel's expand action opens it carrying the view state |
 | Create a record | Centred dialog | Fields only meaningful at creation are create-only |
-| Confirm something irreversible | Centred dialog, `danger` | Names in plain words what disappears and what it carries; typed-name gate where other rows go with it |
+| Confirm something irreversible | Centred dialog, `danger` | Names in plain words what disappears and what it carries; typed-name gate where `dev:good-ux` asks for it |
 | Confirm something reversible | Nowhere | Archive, hide, unarchive fire at once and the button flips |
 | Change one value, a link, an owner or a state | Inline | Writes at once, outside any Save batch, and says beside its label what it does |
 | A collection hanging off a record | Tab on the record page | Sections are the record's own facts, tabs are its collections and carry their count |

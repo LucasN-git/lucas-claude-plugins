@@ -1,6 +1,6 @@
 {
   "name": "starter",
-  "version": "0.3.0",
+  "version": "0.4.1",
   "description": "One-shot Claude Code onboarding (CLAUDE.md framework, hooks, plugins, MCP servers and CLIs per stack), a cheap single-pass code review, a heavier multi-agent review sized by the diff, HTML reports, browser automation from the shell via the vendored official playwright-cli skill, the craft of writing skills and CLAUDE.md files, and a pass that strips the generated look from pages and copy.",
   "author": {
     "name": "Lucas Nasch"

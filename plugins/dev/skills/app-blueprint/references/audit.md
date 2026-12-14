@@ -18,6 +18,7 @@ Adapt the search patterns to the stack; they are starting points, and every hit 
 | Pick-lists as literals | arrays of labels in components, `z.enum(` / `enum` imported by forms, `options=[` |
 | Thresholds as constants | bare percentages and cut-offs in calculation code: `0\.\d+`, `* 100`, `THRESHOLD`, `LIMIT` |
 | Duplicate aggregates | the same sum or count computed in more than one query or component; two screens showing one figure |
+| Narrow renewal | a write that renews fewer caches than `dev:good-ux` requires (`references/success-states.md`) |
 | Process knowledge in prose | names, templates, step lists repeated across instruction or skill files |
 | Numbers without a source | figures in the UI that no doc or help text attributes to a system, a person or a derivation |
 | Missing history | metrics added after the snapshot mechanism that are not in it |
@@ -47,7 +48,7 @@ Adapt the search patterns to the stack; they are starting points, and every hit 
 
 | Look for | How |
 |---|---|
-| Checks that cannot fail | `allow_failure: true`, `continue-on-error`, `\|\| true`, skipped tests, lint not in the pipeline |
+| Checks that cannot fail | `allow_failure: true`, `continue-on-error`, `\|\| true`, skipped tests, a check missing from the pipeline or deploy script |
 | Conventions with no checker | rules in the instructions file that no lint rule, test, hook or skill verifies |
 | Silent no-ops in migrations | `DROP ... IF EXISTS` on a name that never existed; statements that succeed while doing nothing |
 | The same rule in two places | instructions, skills and docs that restate each other and have drifted |

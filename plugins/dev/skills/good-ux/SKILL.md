@@ -9,6 +9,8 @@ The UI failures users actually feel are rarely visual. They are missing states: 
 
 **Build mode** is the reference you consult while writing a screen. **Audit mode** is a pass over existing code that ends in the few changes a user would feel.
 
+Where the app's shell skill (`dev:data-app-ui`, `dev:desktop-shell`) fixes the form of a state, toast or undo, or where a confirmation appears, the shell wins; when a delete needs the typed name is decided here.
+
 ## The five questions
 
 A region that depends on data can raise five questions in a user's head. Answer each in one line; the usual answer is "nothing needed", and for a region that is there within the indicator delay that is the right one. A state is built only where its question is real.
@@ -21,11 +23,10 @@ A region that depends on data can raise five questions in a user's head. Answer 
 | Error | What went wrong and what do I do now? | `references/error-states.md` |
 | Success | Did that actually work? | `references/success-states.md` |
 
-Four more references cover interaction rather than state:
+Three more references cover interaction rather than state:
 
 - `references/forms.md` for anything the user types and submits.
 - `references/actions.md` for hover states, undo and back navigation, and deletes or other risky writes.
-- `references/progressive-disclosure.md` for screens that expose many options at once.
 - `references/consistency.md` before writing any element that is not a shared component as-is, and when auditing for consistency.
 
 ## Build mode
@@ -37,11 +38,11 @@ Then name the screen's data-dependent regions, anything backed by its own fetch 
 Two defaults worth holding to unless there is a reason not to:
 
 - Regions load and fail independently. One slow or broken source must not gate the whole page.
-- No loading UI by default. A placeholder is built only for a region whose wait is known to outlast roughly 300 ms (slow query, external call, large list, or seen with the network throttled), shows after that delay and shares the frame of what arrives. One that would be visible for less than its own fade is worse than none; when unsure, leave it out and measure. Mutations that should feel instant get optimistic UI with rollback.
+- No loading UI by default; a placeholder only where a wait outlasts roughly 300 ms, per `references/loading-states.md`.
 
 ## Mobile and touch
 
-Every screen also works with a finger on a narrow screen: tap targets at least 44 × 44 px and at least 8 px apart, no horizontal scroll at 360 px width, and inputs that open the fitting keyboard (`type="email"`, `inputmode="numeric"`).
+Every screen also works with a finger on a narrow screen: tap targets at least 44 × 44 px and at least 8 px apart, no horizontal scroll at 360 px width. Keyboard, Enter key and correction come from the shared field components once the field is named after its content (`dev:mobile-shell` law 10), never set by a page. A flow that a call, an app switch or a screen lock can cut off (upload, payment, long form) follows `dev:mobile-edge-cases`.
 
 ## Audit mode
 
@@ -74,7 +75,7 @@ Where the app hand-rolls its states, the audit is whether the three flags (loadi
 - Empty: `.length === 0`, `!data`, `data?.length ? ... : ...`, an EmptyState component
 - Partial: independent boundaries per region, `Promise.allSettled`, per-section error handling
 - Error: `isError`, an `error` state variable, `catch (`, `error.tsx`, ErrorBoundary, toast calls, inline field errors
-- Success: post-mutation feedback, cache invalidation or refetch that visibly changes the UI, redirect, confirmation copy
+- Success: post-mutation feedback, cache invalidation or refetch that visibly changes the UI on every page that shows the data, redirect, confirmation copy
 
 An error boundary catches render errors, not failed mutations in handlers or unawaited promises; a `catch` that only logs counts as missing.
 
@@ -82,7 +83,7 @@ An error boundary catches render errors, not failed mutations in handlers or una
 
 | Severity | When |
 |---|---|
-| High | The user cannot tell whether an irreversible action worked (payment, delete, submit). An important error only appears in an auto-dismissing toast. A first-run screen is blank with no next action. One failing region takes down the whole page. A permanent delete, or a change that reaches many records or other people, fires without type-to-confirm. A placeholder that flashes: appears and vanishes within a blink on a load that was fast anyway. |
+| High | The user cannot tell whether an irreversible action worked (payment, delete, submit). An important error only appears in an auto-dismissing toast. A first-run screen is blank with no next action. One failing region takes down the whole page. A permanent delete fires without a confirmation stating the consequence, or without the typed name where it takes unseen rows along or reaches other people. A placeholder that flashes: appears and vanishes within a blink on a load that was fast anyway. |
 | Medium | Whole-page loader gates regions that could render independently. Wrong indicator for the wait (spinner on a long upload). Empty search result with no query echo and no way forward. Blocking modal with no path forward. Reversible action with no undo. A hand-built duplicate of a shared component, raw colour or spacing values instead of tokens, or the same action named, placed or behaving differently on two screens. Tap target under 44 px or horizontal scroll at phone width. |
 | Low | Missing character counter, missing prefill, formatting the user could have been spared, cosmetic inconsistency between states. |
 
@@ -100,6 +101,6 @@ Region              Loading   Empty   Partial   Error   Success
 - Not every region needs all five, and fewer is usually better: every added state is UI the user watches in transition. A static header has none. A never-empty list has no empty state. Say why you skipped rather than silently dropping it.
 - Some empty states are the goal, not a failure. Inbox zero and a cleared task list should feel earned, not broken.
 - The cleanest confirmation is often the action itself. A card that moves to Done and stays there needs no toast on top.
-- Do not hide critical functions behind progressive disclosure. Fewer visible options is only better when the user can still find what they came for.
+- What a screen shows at first glance and what waits one level down (progressive disclosure) is decided by `dev:ux-craft`.
 
 State model after Katherine Gilligan's "building with good UX" series; the references keep her examples where they make a rule concrete.

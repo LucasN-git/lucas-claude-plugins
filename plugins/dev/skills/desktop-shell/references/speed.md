@@ -15,11 +15,11 @@ A click stores the target path at once. The navigation's active marking is `targ
 
 ## Waiting
 
-A skeleton appears after 300 ms, not before: a prefetched navigation never shows one, a cached hit never flashes. Skeleton rows stagger by one step. One indicator per wait; no progress bar in addition to the skeleton.
+When waiting shows at all is `dev:good-ux` (`references/loading-states.md`); the delay is the waiting value in `SKILL.md`. Skeleton rows stagger by one step. One indicator per wait; no progress bar in addition to the skeleton.
 
 ## Prefetching
 
-After every route change, prefetch the neighbouring areas first (the two beside the active one in navigation order), then the remaining areas, each href at most once per session. Everything else in the app loads on interaction intent, not on viewport visibility.
+After every route change, prefetch the neighbouring areas first (the two beside the active one in navigation order), then the remaining areas, each href at most once per session. Everything else prefetches on intent: sidebar and tree items on hover and focus, any link on press, and the links of the main lists once they are in view, throttled.
 
 ## Revisit
 
@@ -39,11 +39,11 @@ Scrolling waits until the framework signals the new page is settled (loading fin
 
 ### Cache first, then revalidate
 
-Every read paints what the app already has and fetches fresh data behind it. Two tiers under one key that encodes every filter: session memory for navigation, local storage for the cold start of the installed app. A stored entry past the max age (`SKILL.md`) is dropped: a skeleton is better than day-old data. A filter switch paints the cached result for the new key before its fetch; a fetch never blanks a list it already showed.
+That cached data stays on screen while it refreshes is `dev:good-ux` (`references/loading-states.md`); this is the cache behind it. Two tiers under one key that encodes every filter: session memory for navigation, local storage for the cold start of the installed app. A stored entry past the max age (`SKILL.md`) is dropped: a skeleton is better than day-old data. A filter switch paints the cached result for the new key before its fetch.
 
 ### Live data
 
-Realtime changes trigger a refetch of the watched query, debounced, never a patch of the local result: a refetch stays correct under any filter. Realtime alone is not enough: in the same tab its echo arrives late or not at all (an expired socket token, a dropped channel). So every successful write also notifies a local mutation bus per table, and every query watching that table refetches at once. Realtime then carries changes from other devices.
+Realtime changes trigger a refetch of the watched query, debounced, never a patch of the local result: a refetch stays correct under any filter. Realtime alone is not enough: in the same tab its echo arrives late or not at all (an expired socket token, a dropped channel). So every successful write also notifies a local mutation bus per table, and every query watching that table refetches at once. Realtime then carries changes from other devices. Which caches a write must renew, a router cache included, is `dev:good-ux` (`references/success-states.md`).
 
 ### Writes
 

@@ -8,21 +8,17 @@ Common maths: an axis is decided once one direction passes 8 px and outweighs th
 
 ## Swipe
 
-Touch only, below the breakpoint. The frame carries `touch-action: pan-y` and never a transform: a transform makes it the containing block of every `position: fixed` descendant, so sheets would move with the page. The page does not follow the finger; the switch happens on release, as a real navigation.
+Touch only, below the breakpoint. The frame carries `touch-action: pan-y`. Once the axis is horizontal the content follows the finger: 1:1 toward a neighbour, rubber-banded where there is none; short of the threshold it glides back, on commit it holds until the new page lands, and the switch is a real navigation. The transform lives only that long: left behind, it makes the frame the containing block of every `position: fixed` descendant, so sheets would move with the page. Reduced motion moves nothing.
 
-**Level before area.** Below an area's root a swipe in either direction climbs one level; only at the root does it switch to the neighbouring area in bar order. The target of "up", first match wins:
+**Level before area.** Below an area's root a swipe in either direction climbs one level; only at the root does it switch to the neighbouring area in bar order. The target of "up" is the page's parent node in the page tree (`dev:desktop-shell` `references/layout.md`); where the page has none, or it lies outside the area, the area root.
 
-1. the page header's back link,
-2. else the second-to-last breadcrumb,
-3. else the area root, when the first two would leave the area.
+A page outside the areas (account, inbox, a page opened from the menu) climbs only within its own root and never switches areas. The target is a pure function with a test.
 
-A page outside the areas (account, inbox) climbs only within its own root and never switches areas. The target is a pure function with a test.
+Ownership: the content keeps the gesture when an ancestor up to the frame scrolls sideways and has something to scroll, carries a no-swipe attribute (carousels, drawing surfaces, onboarding slides), or is a field, a select or anything editable. Starts within 24 px of the left edge are ignored: the OS back gesture lives there.
 
-Ownership: the content keeps the gesture when an ancestor up to the frame scrolls sideways and has something to scroll, or carries a no-swipe attribute (carousels, drawing surfaces, editors, onboarding slides). Starts within 24 px of the left edge are ignored: the OS back gesture lives there.
+Commit at ≥ 50 px, or at a flick faster than 0.35 px/ms with at least 24 px moved. No neighbour, no commit: at the ends the content only gives the rubber band.
 
-Commit at ≥ 50 px, or at a flick faster than 0.35 px/ms with at least 24 px moved. No neighbour, no commit: no rubber band at the ends.
-
-On release, in this order: store the origin direction (the arriving page enters from that side), set the optimistic target (the marker starts moving), store the leaving area's scroll position, then navigate. A level-up stores only the origin: no target, no scroll position. No inline style remains on the frame; a test asserts that.
+On release, in this order: store the origin direction (the arriving page enters from that side), set the optimistic target (the marker starts moving), store the leaving area's scroll position, then navigate. A level-up stores only the origin: no target, no scroll position. Once the new page has landed no inline style remains on the frame; a test asserts that.
 
 Neighbours are prefetched, never pre-rendered.
 

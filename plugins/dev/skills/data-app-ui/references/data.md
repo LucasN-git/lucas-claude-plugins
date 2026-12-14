@@ -25,6 +25,7 @@ A tile carries a value, a label below it, a delta as a smaller second line colou
 
 - A delta on a ratio is wrong: the percentage of a quotient is not the quotient of two percentages, so render deltas for the two components instead.
 - A tile whose subject is progress toward something draws a bar and prints a share. A figure that is not a share of anything is a plain stat, not a card with an empty track under it.
+- Which context each figure carries (benchmark, target, why) is `dev:chart-design` `references/dashboards.md`.
 
 ## The five states, per surface
 
@@ -56,5 +57,4 @@ The third kind is the one that costs money. A blank list reading as "you have no
 
 - A state colour means the same thing everywhere in the app, and one colour is reserved for "needs action". A reader who learns it once must never meet it meaning something else.
 - The dashboard carries a "needs attention" entry holding the rows waiting on a person, not a count of everything. Every aggregate drills down to the rows behind it, because a figure nobody can open is a figure nobody can check.
-- A flow of quantities (leads becoming customers, budget becoming spend) is drawn as a Sankey, not a table. The finding is where the stream narrows, and a table of the same numbers hides it.
-- A chart reads the page's global period filter. A chart with fewer than two points is not a chart: render nothing rather than a flat line through one value.
+- A chart reads the page's global period filter. Its form follows `dev:chart-design`.

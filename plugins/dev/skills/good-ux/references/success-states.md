@@ -26,7 +26,7 @@ The failure mode is specific: you pay a few hundred euros for a flight, hit conf
 
 - Silent success on an irreversible action. This is the single highest severity gap in the whole state model.
 - Confetti on every save. Celebration inflation makes real milestones meaningless.
-- A success toast that fires while the underlying list still shows stale data. Invalidate the cache so the UI actually reflects the change.
+- A success toast that fires while the underlying list still shows stale data. Every write invalidates every cache that shows the changed data, a router cache included, so it is true on every page, not only the open one.
 - Redirecting away so fast the user cannot register what happened.
 
 ## What to check in code

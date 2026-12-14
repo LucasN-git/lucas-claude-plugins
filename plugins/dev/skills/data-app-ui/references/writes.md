@@ -16,7 +16,7 @@ One component for everything that collects input and saves it. Its inputs are: o
 The same shell with `danger`, a verb as the submit label, and initial focus on cancel.
 
 - The body names two things in concrete terms: what disappears, and what goes with it (the rows in other collections that hang off it). Where a reversible alternative exists, the body points at it.
-- Type the record's name back to arm the submit, wherever the delete carries rows the reader is not looking at. A delete the server refuses while anything stands on it, or one the user can undo by acting again, keeps the danger submit and the sentence but needs no typed gate.
+- Whether the submit waits for the record's name typed back is `dev:good-ux` `references/actions.md`'s call. A delete the server refuses while anything stands on it, or one the user can undo by acting again, takes nothing unseen along: it keeps the danger submit and the sentence, without the typed gate.
 - Cancel runs on every close path unless submit already fired, so a side effect never runs twice. A reversible action asks nothing at all. Archive, hide, unarchive fire on the click and the button flips to its opposite.
 
 ## Editing a section of a record

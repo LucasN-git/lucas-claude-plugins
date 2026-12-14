@@ -27,6 +27,7 @@ Two ways to do it, and the accessible one is usually better. A truly `disabled` 
 - Placeholder text used as the label, which disappears exactly when the user needs it.
 - Validation that rejects legitimate input: apostrophes in names, plus-addressing in email, non-Latin characters.
 - A multi-step form with no indication of how many steps remain.
+- Long text in a raw textarea instead of the app's one editor, or a form rebuilding a feature that editor already has (mentions, links, tables).
 
 ## What to check in code
 

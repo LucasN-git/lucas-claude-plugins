@@ -5,7 +5,8 @@ the predicate that selects it, how to build it, the slip to avoid.
 
 Contents: Likert stack · Anchored diverging bars · Heatmap with marginals · Small multiples ·
 Waffle versus pie · Beeswarm · Dumbbell and dot plot · Stacked bars with a net line ·
-Histogram bins · Hexbin · Sparklines in tables · Shape-of-subject
+Histogram bins · Hexbin · Sparklines in tables · Shape-of-subject · Sankey · Fewer than two
+points
 
 ## Likert stack
 
@@ -91,3 +92,13 @@ matters, a hover or expand shows the axis; the default view stays clean.
 Charts whose form mimics the subject (palm trees as bars, seats on an airplane) earn
 attention in public feeds and give the data its natural context. They stay a chart only while
 every number remains readable. For decisions, the plain form.
+
+## Sankey
+
+Predicate: a flow of quantities from stage to stage (leads becoming customers, budget
+becoming spend). Draw a Sankey, not a table: the finding is where the stream narrows, and a
+table of the same numbers hides it.
+
+## Fewer than two points
+
+Not a chart. Render nothing rather than a flat line through one value.

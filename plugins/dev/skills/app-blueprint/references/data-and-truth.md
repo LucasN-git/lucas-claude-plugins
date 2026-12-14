@@ -32,7 +32,7 @@ For any fact the app depends on, ask: if this changes next month, who changes it
 
 **Notes and attachments are one-to-many.** Never one text field: they carry files and travel into a ticket or export.
 
-**Global filters govern the whole page.** A period or scope selector applies to every widget on the page, or the widget says which period it shows.
+**Global filters govern the whole page.** A period or scope selector applies to every widget on the page, or the widget says which period it shows. In a data app `dev:data-app-ui` forbids the second (`references/page-types.md`, Dashboard).
 
 **New modules couple loosely.** A new module shares as little as possible with the rest at the data level: its own tables, references by id, no reaching into another module's internals. It lives in the app without being woven into it.
 

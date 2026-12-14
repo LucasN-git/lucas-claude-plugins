@@ -47,7 +47,9 @@ are not carried out silently.
 Anything a regex can enforce (raw values instead of tokens, forbidden characters) belongs
 in the project's build check. If such a check exists, the rule is proposed there and not
 repeated here. Missing loading, empty and error states are the job of a UX-states skill,
-correctness bugs the job of `starter:quick-review`.
+correctness bugs the job of `starter:quick-review`. A visual direction of its own for a new
+customer-facing UI without a house form comes from `frontend-design:frontend-design`, if
+installed; this skill then checks its result.
 
 ## Rationalizations
 

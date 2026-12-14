@@ -7,7 +7,7 @@ description: Use when deciding what a chart, slide or report should claim (headl
 
 A dataset supports a dozen honest readings, and teams hire the chart to confirm what they
 already suspect. The job is to pick the story on purpose, back it honestly, and put the frame
-in plain sight. How to draw the chart is in `chart-design`.
+in plain sight. How to draw the chart is in `dev:chart-design`.
 
 ## Before choosing window, chart or title
 
@@ -32,14 +32,13 @@ why, and leave the decision with them.
 
 ## The claim
 
-Title: the takeaway in plain language, defensible against the marks (the test and the
-subtitle slot are in `chart-design` §5). A takeaway title sets the reader's search task;
-"The West region carried Q3" and "Revenue was stable across regions" send the eye to
+Title: the takeaway in plain language; its test against the marks, the subtitle slot and
+where annotations sit are `dev:chart-design` §5. A takeaway title sets the reader's search
+task; "The West region carried Q3" and "Revenue was stable across regions" send the eye to
 different places on the same chart, so choose the sentence for where the eye should go.
 
-A story is a visual cue plus a takeaway title: the cue is the annotation on the shape that
-carries the claim (the event behind the drop, the climb the sentence describes). Then remove
-what neither adds to nor takes from the claim.
+A story is a takeaway title plus the one annotation that carries its claim. Then remove what
+neither adds to nor takes from the claim.
 
 Wider audience, more interpreting on the chart: people who know the data read a figure;
 people who know only the context need the takeaway on the chart; a general audience needs the

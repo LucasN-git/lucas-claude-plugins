@@ -26,7 +26,7 @@ Focus trap, `role="dialog"`, `aria-modal`, return focus to the trigger: delegate
 
 Two kinds, decided by what is lost:
 
-- **A record or page** (it has history, links or children): a confirmation, never `window.confirm`. Three texts: title, what happens, and the consequence (what becomes irreversible). The danger button is outlined, never filled; initial focus is on cancel. On error it stays open with the message inline (`role="alert"`). Cancel fires on any close unless confirm was pressed first, so a side effect never runs twice.
+- **A record or page** (it has history, links or children): a confirmation, never `window.confirm`. Three texts: title, what happens, and the consequence (what becomes irreversible). The typed name on top is `dev:good-ux`'s call (`references/actions.md`); a record whose children or links are off screen needs it. The danger button is outlined, never filled; initial focus is on cancel. On error it stays open with the message inline (`role="alert"`). Cancel fires on any close unless confirm was pressed first, so a side effect never runs twice.
 - **A light thing** (a to-do, a tag, a row someone recreates in seconds): soft delete at once, and a toast offers undo. Undo restores the row; the delete becomes final when the toast leaves.
 
 ## Feedback

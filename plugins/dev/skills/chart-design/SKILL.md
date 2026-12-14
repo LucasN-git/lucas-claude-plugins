@@ -9,6 +9,10 @@ Work in this order: name the job, build the structure that makes the job easy, p
 on the chart, color only the point, then title and source. Stop when the job is done; styling
 after that point only adds noise.
 
+This skill decides what the chart says. Before writing chart code, read the `dataviz` skill
+if it is available (palette, mark specs, axes, legend, interaction); where both speak, this
+skill decides the form and the claim.
+
 ## 1. One job, one audience
 
 Say which job the chart does: comparison, trend, rank, part-to-whole, distribution, outlier
@@ -59,8 +63,7 @@ Bars start at zero. A line chart starts at zero too, unless the story is the cha
 series that never comes near zero (an index, a temperature, a share price); then the axis
 prints its start value and the subtitle names the range. No dual y-axes. Small multiples share axes. Discrete time series use straight segments (in d3 or
 Recharts that means the linear curve). Compare like with like: same measure, same window,
-same method, and a window that starts at a peak or a trough is a story choice that the
-subtitle has to name.
+same method; which window to show, and naming it, is `dev:data-storytelling` (Window).
 
 A response that is a point on the scale stays in the ordered stack, neutral included; a
 response that is not on the scale ("don't know", "not applicable") leaves the stack and gets
@@ -85,9 +88,10 @@ concessions") instead of making the reader translate numbers or minus signs.
 
 Read `references/patterns.md` when the chart is one of the forms in its contents line (Likert
 stack, anchored diverging bars, heatmap with marginals, small multiples, waffle, beeswarm,
-dumbbell, stacked with net line, histogram bins, hexbin, sparkline table, shape-of-subject).
+dumbbell, stacked with net line, histogram bins, hexbin, sparkline table, shape-of-subject,
+Sankey, fewer than two points).
 
 Read `references/dashboards.md` when the deliverable is a dashboard or KPI page.
 
-Read the `data-storytelling` skill when the question is which claim or which window, not how
+Read `dev:data-storytelling` when the question is which claim or which window, not how
 to draw it.

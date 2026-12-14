@@ -9,7 +9,7 @@ A feature is done when the real user can complete the task through their own int
 1. **Mirror the request as acceptance criteria.** A short list in the user's words, including the part that sounds hardest. If the request names a reference ("like X"), state which source wins where sources disagree; the most recently named reference outranks older material unless the user says otherwise.
 2. **Ask the concept questions** through the question tool. Decide the details.
 3. **Find what exists.** Shared components, an existing pattern for the same problem, a module that already solves half of it. New code is the last resort; `dev:good-ux` has the reuse ladder.
-4. **Cut it into slices** that each end in something the user can try. One thing at a time; a large drop with many changes at once cannot be reviewed.
+4. **Cut it into vertical slices** when it holds more than one thing the user can try; a large drop with many changes at once cannot be reviewed. Two to four slices, each running through every layer it needs (table, action, screen) and ending in something the user can try on its own. A slice that is only the table or only the screen is a layer, not a slice. Each slice gets its own hand-over (`dev:wrap-up`, completion report). Write the plan as one line per slice: what the user can do afterwards, the layers it touches, and "waits for <slice>" where it builds on another; the order follows from those lines.
 
 ## While building
 

@@ -28,7 +28,7 @@ Whisper, and walks you through storing your ElevenLabs API key.
 | Plugin | Skills |
 |---|---|
 | `starter` | `setup-claude`, `quick-review`, `review` (with four reviewer and fixer agents), `html-output`, `playwright-cli` (the official Microsoft skill, vendored), `writing-skills`, `remove-ai-tells` |
-| `dev` | `app-blueprint`, `data-app-ui`, `desktop-shell`, `mobile-shell`, `good-ux`, `chart-design`, `data-storytelling` |
+| `dev` | `app-blueprint`, `data-app-ui`, `desktop-shell`, `mobile-shell`, `ux-craft`, `good-ux`, `mobile-edge-cases`, `chart-design`, `data-storytelling`, `wrap-up`, `find-the-bug`, `setup` |
 | `explainers` | `explainers-setup`, `podcast`, `explainer-video` |
 
 `dev` relies on `starter:remove-ai-tells`; install both from this marketplace. If you already

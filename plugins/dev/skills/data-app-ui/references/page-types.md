@@ -13,7 +13,8 @@ Picks it when: the reader asks which one.
 ## Dashboard
 
 Gets: a strip of headline figures, an entry point for what needs attention, aggregates linking through
-to the page that owns them, one period control in its control row governing every widget.
+to the page that owns them, one period control in its control row governing every widget. Chart
+forms and the context per figure follow `dev:chart-design`.
 Never: a widget with its own period, a figure leading nowhere.
 Picks it when: the reader asks how things stand.
 

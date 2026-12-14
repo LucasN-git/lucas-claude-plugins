@@ -150,12 +150,13 @@ or setting up a micro-test harness.
 - One complete example from a real case beats several sketches.
 - One default with one escape hatch, not a menu of options.
 - No war stories and nothing dated. The file describes how things are.
-- Order-sensitive process: the skill emits a checklist the agent copies and ticks off.
+- Order-sensitive process: the skill emits a checklist the agent copies and ticks off. Each
+  step ends in a check anyone can run ("Done when the grep prints nothing"); a step without
+  one gets reported done early.
 - Scripts: say whether to run or read them, handle errors inside the script, explain each
   magic number, list required packages, and audit any bundled script before sharing.
 
-Read https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices only
-when a question about skill structure is not answered here.
+Read https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices only when a question about skill structure is not answered here.
 
 ## Subagents
 

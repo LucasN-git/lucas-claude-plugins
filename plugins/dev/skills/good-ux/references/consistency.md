@@ -2,7 +2,7 @@
 
 ## Decision rule
 
-One thing, one look, one behaviour, everywhere. Users learn an interface once and then transfer what they learned; every inconsistency breaks that transfer and makes them check again. The mechanism that keeps an app consistent is reuse: every element comes from the shared components and design tokens, and a new component exists only for a real special case.
+One thing, one look, one behaviour, everywhere. Users learn an interface once and transfer it; every inconsistency makes them check again. The mechanism that keeps an app consistent is reuse: every element comes from the shared components and design tokens, and a new component exists only for a real special case.
 
 Before building any element, walk this ladder and stop at the first step that fits:
 
@@ -11,6 +11,8 @@ Before building any element, walk this ladder and stop at the first step that fi
 3. **Extend** it with a new variant or prop, inside the shared component, so every other screen can use it too.
 4. **Compose** a new component out of shared ones, and put it with the shared components if a second screen could need it.
 5. **Build** a special component only when behaviour or data shape truly differs. Looking slightly different never qualifies: either the difference matters everywhere (add a variant) or it does not (drop it). Name it for what it is and say in the code why the shared one does not fit.
+
+Feedback on a pattern seen on one screen (the filter panel, a list row, a page head) is fixed in the shared component, so every screen using it changes, never patched per page.
 
 ## What has to be consistent
 
@@ -25,19 +27,19 @@ Before building any element, walk this ladder and stop at the first step that fi
 
 ## Anti-patterns
 
-- A near-duplicate next to the shared component: `ProjectCardSmall`, `Button2`, a local `Modal` in a feature folder.
-- Copy, paste and tweak instead of adding a variant. The two copies drift apart with the next change.
-- The same entity shown three ways: a project as a card here, a row there, a chip elsewhere, each with different fields.
-- A special component justified with "it is only used here", which is exactly how every duplicate starts.
+- A near-duplicate of a shared component: `ProjectCardSmall`, `Button2`, a local `Modal`.
+- Copy and tweak instead of a variant; the copies drift.
+- The same entity shown three ways (card, row, chip), each with different fields.
+- A special component justified with "it is only used here".
 
 ## What to check in code
 
-First find the shared component library and the token file, since everything is judged against them. Then run these outside those directories; hits inside the library are expected, only hits outside it are findings.
+First find the shared component library and the token file; everything is judged against them. Then run these outside those directories; only hits outside the library are findings.
 
 ```
 Raw values:     #[0-9a-fA-F]{3,8}\b|rgba?\(|-\[[0-9.]+(px|rem)\]|style=\{\{
 Raw elements:   <(button|input|select|textarea|dialog)\b
-Duplicates:     (function|const)\s+\w*(Button|Card|Modal|Dialog|Spinner|Skeleton|EmptyState|Table)\w*
+Duplicates:     (function|const)\s+[A-Z]\w*(Button|Card|Modal|Dialog|Spinner|Skeleton|EmptyState|Table|Toggle|Switch|Segment|Tabs)\w*
 ```
 
 Report duplicates grouped by purpose, each with the shared component that should replace it or the variant that would absorb it.

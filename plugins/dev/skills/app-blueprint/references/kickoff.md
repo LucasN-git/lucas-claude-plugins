@@ -53,7 +53,7 @@ The output of kickoff is a section in the project's instructions file that state
 
 - The shared components and tokens exist before the second screen. Pages built first have to be pulled back into line later, as a project of its own.
 - The checkers exist before the generating starts: lint in the pipeline as a blocking job, the checking skills for look and states named in the project's instructions.
-- The shell is decided by the kind of app: a data app (internal tool, records, roles) follows `dev:data-app-ui`; a consumer app follows `dev:desktop-shell`, plus `dev:mobile-shell` when it has a phone shell. For a small app this block shrinks to one decision: which component library and which linter, chosen before the first screen.
+- The shell is decided by the kind of app: a data app (internal tool, records, roles) follows `dev:data-app-ui`; a consumer app follows `dev:desktop-shell`, plus `dev:mobile-shell` when it has a phone shell, and decides its standard screens from `dev:ux-craft` `references/screens.md`. For a small app this block shrinks to one decision: which component library and which linter, chosen before the first screen.
 
 ## What to hand back
 

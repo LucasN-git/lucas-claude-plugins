@@ -1,14 +1,36 @@
 {
   "name": "dev",
-  "version": "0.10.0",
-  "description": "Standards for building apps: a blueprint for apps with data, roles and foreign systems (kickoff, feature, audit); the shell of an internal data app (breadcrumb path, right-hand detail panel, dialogs, tables); desktop and phone shells for consumer apps and PWAs; interface states and forms; rules for charts and data stories (chart-design, data-storytelling).",
+  "version": "0.19.0",
+  "description": "Standards for building apps: a blueprint for apps with data, roles and foreign systems (kickoff, feature, audit); the shell of an internal data app (breadcrumb path, right-hand detail panel, dialogs, tables); desktop and phone shells for consumer apps and PWAs; what a screen shows at first glance (ux-craft); interface states and forms; phone flows that survive interruptions; rules for charts and data stories; a fixed closing sequence of checks before done (wrap-up); a method for bugs that resist (find-the-bug); and a one-time working profile per machine (setup).",
   "author": {
     "name": "Lucas Nasch"
   },
   "license": "MIT",
   "keywords": [
-    "app-blueprint", "tables", "breadcrumbs", "detail-panel", "data-app-ui", "desktop-shell",
-    "mobile-shell", "architecture", "ux", "frontend", "audit", "interface-states", "forms",
-    "chart-design", "data-storytelling", "charts", "dataviz"
+    "app-blueprint",
+    "tables",
+    "breadcrumbs",
+    "detail-panel",
+    "data-app-ui",
+    "desktop-shell",
+    "mobile-shell",
+    "architecture",
+    "ux",
+    "frontend",
+    "audit",
+    "interface-states",
+    "forms",
+    "chart-design",
+    "data-storytelling",
+    "charts",
+    "dataviz",
+    "ux-craft",
+    "progressive-disclosure",
+    "mobile-edge-cases",
+    "wrap-up",
+    "find-the-bug",
+    "debugging",
+    "setup",
+    "working-profile"
   ]
 }

@@ -7,7 +7,8 @@ who built it. Two rules and a check.
 
 Each KPI shows a benchmark (last period, same period last year, peers), a target with a
 visible state (on track, ahead, danger) and, where it moved, a note on why. Annotations
-explain; they never restate the value.
+explain; they never restate the value. In a data app the tile that carries them is
+`dev:data-app-ui` `references/data.md`.
 
 ## Group by the user's workflow
 

@@ -94,11 +94,30 @@ of the way in.
 | `pwa.md` | Viewport meta without a zoom ban, safe areas, service worker, update, prompts |
 | `audit.md` | Phone search patterns and a click-through with touch emulation |
 
+### ux-craft
+
+What a screen shows at first glance, what waits one level down and how its controls feel in
+the hand. Every item on a screen is sorted into first view, one level down or a place of its
+own, by how often the user needs it; the container follows the shape of what is hidden
+(collapsed group with a summary line, tabs with a count, a capped list, a menu). Added to
+that: one fact in one place, filter and settings panels as rows, the working surface first,
+a control that says what it opens, and a layout that holds still when something is clicked.
+
+| File | Content |
+|---|---|
+| `tables.md` | Choosing the columns, labels that say what to do, row actions, narrow screens, an example |
+| `interactions.md` | Dials, steppers, code entry, carousels and other micro-interactions that feel designed |
+| `screens.md` | The standard screens a consumer app decides at kickoff |
+| `ai-features.md` | An AI assistant as a teammate: identity, tools, progress, routines, action |
+| `glossary.md` | UX terms with what each means for the build |
+| `inspiration.md` | Where to look for references before designing a component without precedent |
+
 ### good-ux
 
 State coverage for data-driven interfaces. Every region of a page owes the user five states:
-loading, empty, partial, error, success. Added to that: honest forms, progressive disclosure,
-safe actions, consistency through reused components and minimum rules for touch. In Build
+loading, empty, partial, error, success. Added to that: honest forms, safe actions,
+consistency through reused components and minimum rules for touch. What a screen shows at
+first glance (progressive disclosure) moved to `ux-craft`. In Build
 mode it is a reference; in Audit mode it produces a state matrix per region and a gap list
 sorted by severity.
 
@@ -110,12 +129,23 @@ sorted by severity.
 | `error-states.md` | Toast, modal or inline by severity, plus the wording of the message |
 | `success-states.md` | Confirmation scales with the weight of the action |
 | `forms.md` | Six rules against form frustration |
-| `progressive-disclosure.md` | Show options as needed without hiding core functions |
 | `actions.md` | Hover as information, undo and back navigation, type-to-confirm for risky actions |
 | `consistency.md` | One thing, one look, one behaviour; the ladder from reuse to a special component |
 
 Based on the series "building with good UX" by Katherine Gilligan (@synsation_), parts 2, 3,
 6, 7, 8, 9, 11 and 15, extended with common frontend practice (actions, consistency, touch).
+
+### mobile-edge-cases
+
+Phone flows that a call, an app switch, a screen lock, a killed tab or a few days away can cut
+off: upload, recording, payment, long forms, sign-in with a code. What a web page actually
+sees on a phone, and six rules: work on disk before it is sent, write at once when hidden, one
+idempotency key per submission, copy that only states what happened, a system mute as an
+interruption, and a return that restores the work and says what happened.
+
+| File | Content |
+|---|---|
+| `interruptions.md` | Each interruption: what the page sees, what the user must find afterwards, how to spot it in code, how to test it on a device |
 
 ### chart-design and data-storytelling
 
@@ -132,10 +162,49 @@ the marks plus the mandatory line measure · period · n · source · exclusions
 
 | File | Content |
 |---|---|
-| `patterns.md` | Constructions with a selection predicate: Likert stacks, anchor bars, heatmaps with margin sums, small multiples, waffle instead of pie, beeswarm, dumbbell, stacks with a net line, histogram bins, hexbin, sparklines |
+| `patterns.md` | Constructions with a selection predicate: Likert stacks, anchor bars, heatmaps with margin sums, small multiples, waffle instead of pie, beeswarm, dumbbell, stacks with a net line, histogram bins, hexbin, sparklines, Sankey, what to show with fewer than two points |
 | `dashboards.md` | Context per number, layout along the users' workflow, checks before publishing |
 
 **data-storytelling** applies when deciding what a chart, slide or report claims, and before
 anyone reacts to a dip in a metric: four answers before drawing, the rule for a wanted but
 uncovered headline, the formula "visual cue plus statement title", and the seven explanations a
 dip has to survive before it is a signal.
+
+### wrap-up
+
+A fixed closing sequence before a change is reported as done: `simplify`, then `code-review`
+at `medium` (`high` for data model, permissions or money), `security-review` only when the
+diff touches sign-in, permissions, queries built from input, files or secrets, and `run` with
+a close browser check when users see the change. The project's own closing rules come first.
+The completion report gets one line per step plus evidence and what cannot be undone.
+
+| File | Content |
+|---|---|
+| `browser-check.md` | Every state of a changed page at two widths, element screenshots, measured offsets before and after a click |
+
+### find-the-bug
+
+For a bug that resisted a short look or came back after a fix: one command that shows it red
+first, a minimal case, three to five hypotheses each with the prediction that would refute it,
+one variable per probe with tagged debug lines, a test at a seam where the bug really happens,
+clean-up, and the hand-in through `wrap-up`.
+
+| File | Content |
+|---|---|
+| `getting-it-red.md` | Ways to make a bug fail on command, fastest first |
+
+### setup
+
+Writes a person's working profile once per machine as one marked block in
+`~/.claude/CLAUDE.md` (`/dev:setup`): a role per level (requirements, design, architecture,
+code: decide, review or hand off), the plan of one of three token-budget levels, answer style
+and what Claude may do unasked (commit, merge, push, deploy). Overlaps with an existing
+CLAUDE.md are shown on a preview page and decided by the person before anything is written;
+the file is backed up first. The block's wording templates are German and are translated into
+the person's language.
+
+| File | Content |
+|---|---|
+| `levels.md` | The three budget levels (`minimal`, `standard`, `viel`) per moment of work |
+| `profile-block.md` | Markers, shape of the block, how overlaps give way or take precedence, an example |
+| `assets/preview.html` | The preview page with answer fields |

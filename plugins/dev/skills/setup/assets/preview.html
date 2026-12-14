@@ -1,0 +1,261 @@
+<title>Profil-Vorschau</title>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg: #fbfbfa;
+  --surface: #f2f3f5;
+  --text: #1f2328;
+  --muted: #5b636e;
+  --line: #d8dce1;
+  --accent: #2f5fb3;
+  --accent-wash: #e9effa;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #16181c; --surface: #1f232a; --text: #e6e8eb; --muted: #a3abb6;
+    --line: #353b45; --accent: #8fb0ff; --accent-wash: #1e2a44;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #16181c; --surface: #1f232a; --text: #e6e8eb; --muted: #a3abb6;
+  --line: #353b45; --accent: #8fb0ff; --accent-wash: #1e2a44;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.5;
+  padding-block:32px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto}
+h1,h2{margin:0;font-weight:600;line-height:1.25}
+h1{font-size:26px}
+h2{font-size:17px}
+.meta{margin:4px 0 24px;color:var(--muted);font-size:13px}
+.block{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.block pre{margin:0;padding:16px;font-family:var(--mono);font-size:12.5px;line-height:1.55;white-space:pre;width:max-content;min-width:100%}
+.ueberschneidungen{margin-top:32px}
+.ueberschneidungen .intro{margin:8px 0 0;color:var(--muted);font-size:14px}
+.ueberschneidungen:has(.abschnitte:empty) .intro{display:none}
+.abschnitte:empty::before{content:"Keine, der Block kommt nur dazu.";display:block;margin-top:8px;color:var(--muted)}
+.abschnitt{margin:16px 0 0;padding:16px;min-width:0;border:1px solid var(--line);border-radius:var(--radius)}
+.abschnitt legend{padding:0}
+.abschnitt h3{margin:0;font-size:15px;font-weight:600;font-family:var(--mono);overflow-wrap:anywhere}
+.bezug{margin:4px 0 12px;font-size:13px;color:var(--muted)}
+div.abschnitt .bezug{margin-bottom:0}
+div.abschnitt .widerspruch{margin:8px 0 0}
+.widerspruch,.stufe{margin:0 0 12px;padding:8px 10px;font-size:13px;background:var(--accent-wash);border-radius:var(--radius)}
+.stufe{margin:12px 0 0}
+.widerspruch:empty,.stufe:empty{display:none}
+.frage{margin-top:32px;padding:20px;border:1px solid var(--line);border-radius:var(--radius)}
+.frage fieldset{border:0;margin:0;padding:0;min-width:0}
+.frage legend{padding:0;margin-bottom:12px}
+.optionen{display:grid;gap:8px}
+.option{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer}
+.option input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.option:has(input:checked){border-color:var(--accent);background:var(--accent-wash)}
+.option:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.option input:focus-visible{outline:none}
+.notiz-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:16px 0 6px}
+.notiz-kopf label{font-size:13px;font-weight:600}
+.speicher{font-size:12px;color:var(--muted);font-family:var(--mono)}
+textarea{width:100%;min-height:72px;resize:vertical;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.hinweis{margin:12px 0 0;font-size:13px;color:var(--muted)}
+</style>
+
+<main>
+  <h1>Profil-Vorschau</h1>
+  <p class="meta">Stand {{DATUM}} · geschrieben wird erst nach deinem Ja</p>
+
+  <div class="block"><pre>{{BLOCK}}</pre></div>
+
+  <section class="ueberschneidungen">
+    <h2>Überschneidungen mit deiner CLAUDE.md</h2>
+    <p class="intro">Diese Abschnitte sagen etwas, das auch der Block sagt. Du entscheidest je Abschnitt: Weicht er, nimmt Claude daraus nur heraus, was der Block selbst sagt oder was ihm widerspricht. Bleibt er und widerspricht dem Block, bekommt der Block eine Zeile, die ihm Vorrang gibt.</p>
+    <p class="stufe">{{STUFE}}</p>
+<!-- Muster je Überschneidung, N = 1, 2 und so fort. Beim Füllen wird dieser Kommentar gelöscht.
+{{ZEILEN}}: die Zeile „A“ oder die Zeilen „A“, „B“.
+{{WIDERSPRUCH}}: leer, oder wenn der Abschnitt einer Antwort von eben widerspricht:
+Widerspricht deiner Antwort von eben. Bleibt er stehen, übernimmt der Block dort seinen Wortlaut.
+Wählbar:
+<fieldset class="abschnitt" data-frage="abschnitt-{{N}}">
+  <legend><h3>{{UEBERSCHRIFT}}</h3></legend>
+  <p class="bezug">Berührt {{ZEILEN}}. Weicht er, fällt weg: {{WEG}}; bleibt: {{REST}}.</p>
+  <p class="widerspruch">{{WIDERSPRUCH}}</p>
+  <div class="optionen">
+    <label class="option" for="abschnitt-{{N}}-weicht"><input type="radio" id="abschnitt-{{N}}-weicht" name="abschnitt-{{N}}" value="weicht"><span>Block gilt, der Abschnitt weicht</span></label>
+    <label class="option" for="abschnitt-{{N}}-bleibt"><input type="radio" id="abschnitt-{{N}}-bleibt" name="abschnitt-{{N}}" value="bleibt"><span>Abschnitt bleibt stehen</span></label>
+  </div>
+  <div class="notiz-kopf"><label for="abschnitt-{{N}}-notiz">Notiz</label><span class="speicher" id="abschnitt-{{N}}-stand" aria-live="polite"></span></div>
+  <textarea id="abschnitt-{{N}}-notiz" rows="2"></textarea>
+</fieldset>
+Ohne Wahl, {{STAND}} ist einer dieser Sätze: „Fremd verwaltet, bleibt stehen.“ (ohne Widerspruch),
+„Fremd verwaltet, bleibt stehen und gilt dort vor dem Block.“, im Änderungslauf „Bleibt wie früher
+entschieden und gilt jetzt dort vor dem Block.“ oder „Bleibt stehen; seine Vorrang-Zeile fällt weg,
+der Block widerspricht ihm nicht mehr.“:
+<div class="abschnitt">
+  <h3>{{UEBERSCHRIFT}}</h3>
+  <p class="bezug">Berührt {{ZEILEN}}. {{STAND}}</p>
+  <p class="widerspruch">{{WIDERSPRUCH}}</p>
+</div>
+In Schritt 5 entschieden:
+<div class="abschnitt">
+  <h3>{{UEBERSCHRIFT}}</h3>
+  <p class="bezug">Berührt {{ZEILEN}}. In Schritt 5 entschieden, fällt weg: {{WEG}}. Einspruch über „Passt der Block?“.</p>
+</div>
+-->
+    <div class="abschnitte">{{ABSCHNITTE}}</div>
+  </section>
+
+  <section class="frage">
+    <fieldset data-frage="vorschau">
+      <legend><h2>Passt der Block?</h2></legend>
+      <div class="optionen">
+        <label class="option" for="vorschau-a"><input type="radio" id="vorschau-a" name="vorschau" value="a"><span>So schreiben</span></label>
+        <label class="option" for="vorschau-b"><input type="radio" id="vorschau-b" name="vorschau" value="b"><span>Ändern, siehe Notiz</span></label>
+      </div>
+      <div class="notiz-kopf"><label for="vorschau-notiz">Feedback</label><span class="speicher" id="vorschau-stand" aria-live="polite"></span></div>
+      <textarea id="vorschau-notiz" rows="3"></textarea>
+    </fieldset>
+    <p class="hinweis" id="hinweis" aria-live="polite" hidden></p>
+  </section>
+</main>
+
+<script>
+/* Antworten: Sammlung "antworten", ein Dokument je Element mit data-frage: "vorschau" für den
+   ganzen Block ("a" so schreiben, "b" ändern), "abschnitt-1" und so fort je wählbarer
+   Überschneidung ("weicht", "bleibt"). Felder: wahl (Wert der Option oder null), notiz (Text),
+   geaendert (ISO-Zeitstempel). Gelesen wird über ein einziges Abo der Sammlung, geschrieben nur
+   nach einer Handlung des Lesers. */
+(function(){
+  var FRAGEN=Array.prototype.map.call(document.querySelectorAll('[data-frage]'), function(el){
+    return el.getAttribute('data-frage');
+  });
+  var hinweis=document.getElementById('hinweis');
+
+  var db=null, sammlung=null;
+  var schreibt={}, nachschreiben={}, entprellt={}, beruehrt={};
+
+  function wahlVon(id){
+    var r=document.querySelector('input[name="'+id+'"]:checked');
+    return r ? r.value : null;
+  }
+  function stand(id,text){
+    var el=document.getElementById(id+'-stand');
+    if(el) el.textContent=text;
+  }
+  function zeigeHinweis(text){
+    hinweis.textContent=text;
+    hinweis.hidden=!text;
+  }
+  function inhalt(id){
+    var t=document.getElementById(id+'-notiz');
+    return { wahl: wahlVon(id), notiz: t ? t.value : '', geaendert: new Date().toISOString() };
+  }
+
+  /* Je Dokument höchstens ein Schreibvorgang; was währenddessen kommt, wird danach einmal nachgeschrieben. */
+  function schreiben(id, wiederholt){
+    if(!db){ beruehrt[id]=true; return; }
+    if(schreibt[id]){ nachschreiben[id]=true; return; }
+    schreibt[id]=true; nachschreiben[id]=false;
+    stand(id,'speichert');
+    sammlung.doc(id).set(inhalt(id)).then(function(){
+      schreibt[id]=false;
+      if(nachschreiben[id]) schreiben(id); else stand(id,'gespeichert');
+    }, function(e){
+      schreibt[id]=false;
+      if(nachschreiben[id]){ schreiben(id); return; }
+      if(!wiederholt && e && e.code==='unavailable'){
+        setTimeout(function(){ schreiben(id, true); }, 500+Math.random()*1000);
+        return;
+      }
+      stand(id,'nicht gespeichert');
+    });
+  }
+
+  function lokalAktiv(id){
+    return !!(schreibt[id] || nachschreiben[id] || entprellt[id]);
+  }
+  function hatFokus(id){
+    var a=document.activeElement;
+    if(!a) return false;
+    if(a.id===id+'-notiz') return true;
+    return a.name===id && a.type==='radio';
+  }
+
+  function uebernehmen(snap){
+    if(!snap.exists || FRAGEN.indexOf(snap.id)<0) return;
+    var id=snap.id;
+    if(lokalAktiv(id) || snap.metadata.hasPendingWrites) return;
+    var d=Object.assign({}, snap.data());
+    if(!hatFokus(id)){
+      if(d.wahl===null){
+        document.querySelectorAll('input[name="'+id+'"]').forEach(function(r){ r.checked=false; });
+      } else if(typeof d.wahl==='string'){
+        var r=document.getElementById(id+'-'+d.wahl);
+        if(r && r.type==='radio' && r.name===id) r.checked=true;
+      }
+    }
+    var t=document.getElementById(id+'-notiz');
+    if(t && typeof d.notiz==='string' && document.activeElement!==t) t.value=d.notiz;
+    stand(id,'gespeichert');
+  }
+
+  function laden(){
+    var bestaetigt=false;
+    var ladeTimer=setTimeout(function(){
+      ladeTimer=null;
+      zeigeHinweis('Gespeicherte Antworten sind noch nicht erreichbar.');
+    }, 10000);
+    function timerAus(){ if(ladeTimer){ clearTimeout(ladeTimer); ladeTimer=null; } }
+    sammlung.onSnapshot(function(snap){
+      snap.docChanges().forEach(function(ch){
+        if(ch.type==='added' || ch.type==='modified') uebernehmen(ch.doc);
+      });
+      if(!bestaetigt && !snap.metadata.fromCache){
+        bestaetigt=true;
+        timerAus();
+        zeigeHinweis('');
+      }
+    }, function(){
+      timerAus();
+      zeigeHinweis('Gespeicherte Antworten sind nicht erreichbar.');
+    });
+  }
+
+  function ohneSpeicher(){
+    zeigeHinweis('Antworten werden in dieser Ansicht nicht gespeichert. Schreib sie in den Chat.');
+  }
+
+  /* Handlungen des Lesers */
+  FRAGEN.forEach(function(id){
+    document.querySelectorAll('input[name="'+id+'"]').forEach(function(r){
+      r.addEventListener('change', function(){ schreiben(id); });
+    });
+    var t=document.getElementById(id+'-notiz');
+    if(!t) return;
+    t.addEventListener('input', function(){
+      if(entprellt[id]) clearTimeout(entprellt[id]);
+      entprellt[id]=setTimeout(function(){ entprellt[id]=null; schreiben(id); }, 800);
+    });
+    t.addEventListener('blur', function(){
+      if(entprellt[id]){ clearTimeout(entprellt[id]); entprellt[id]=null; schreiben(id); }
+    });
+  });
+
+  /* Speicher anbinden; die Seite funktioniert auch ohne ihn. */
+  var c=window.claude;
+  if(!c || typeof c.use!=='function'){ ohneSpeicher(); return; }
+  var p;
+  try { p=c.use('db'); } catch(e){ ohneSpeicher(); return; }
+  Promise.resolve(p).then(function(d){
+    if(!d){ ohneSpeicher(); return; }
+    db=d;
+    sammlung=db.collection('antworten');
+    laden();
+    Object.keys(beruehrt).forEach(function(id){ delete beruehrt[id]; schreiben(id); });
+  }, ohneSpeicher);
+})();
+</script>
